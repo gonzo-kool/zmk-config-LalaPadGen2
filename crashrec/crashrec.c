@@ -15,7 +15,7 @@
 #include <zephyr/linker/linker-defs.h>
 #include <zephyr/logging/log.h>
 #include <cmsis_core.h>
-#include <hal/nrf_power.h>
+#include <soc.h>
 
 LOG_MODULE_REGISTER(crashrec, LOG_LEVEL_INF);
 
@@ -204,7 +204,7 @@ static K_WORK_DELAYABLE_DEFINE(report_work, report);
 static void selftest(struct k_work *work)
 {
 	in_selftest = true;
-	nrf_power_gpregret2_ext_set(NRF_POWER, TESTED);
+	NRF_POWER->GPREGRET2 = TESTED;
 	k_oops();
 }
 static K_WORK_DELAYABLE_DEFINE(selftest_work, selftest);
@@ -222,7 +222,7 @@ static int crashrec_init(void)
 		rec.boots_since += (rec.kind != KIND_NONE && rec.uptime_ms) ? 1 : 0;
 		last = rec;
 		rec.alive_ms = 0;
-	} else if (nrf_power_gpregret2_ext_get(NRF_POWER) == TESTED) {
+	} else if (NRF_POWER->GPREGRET2 == TESTED) {
 		/* 自己テスト済みなのに記録が無い: 繰り返し再起動しないようにする */
 		not_retained = true;
 	} else {
