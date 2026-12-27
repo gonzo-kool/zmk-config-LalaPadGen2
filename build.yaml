@@ -1,15 +1,8 @@
 ---
-# 普段使い用: v2.0.0-rc3 の右手側に、固まったときの自動再起動と範囲外書き込みの防止を加える
+# 調査用: v2.0.0-rc3 の右手側に、停止の記録と自動再起動だけを足す(不具合対策は入れない)
 include:
-  # 推奨: 停止の記録をログ記録ページで確認できる(エラーだけを出力する)
   - board: xiao_ble//zmk
     shield: lalapadgen2_right_central rgbled_adapter
     snippet: studio-rpc-usb-uart;zmk-usb-logging
-    cmake-args: -DCONFIG_LALAPAD_CRASHREC=y -DCONFIG_LALAPAD_BATTERY_SOURCE_GUARD=y -DCONFIG_HW_STACK_PROTECTION=y -DCONFIG_LOG_MAX_LEVEL=1
-    artifact-name: lalapadgen2_right_rc3_autoreboot
-  # ログ出力なし(記録は確認できない)
-  - board: xiao_ble//zmk
-    shield: lalapadgen2_right_central rgbled_adapter
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_LALAPAD_CRASHREC=y -DCONFIG_LALAPAD_BATTERY_SOURCE_GUARD=y -DCONFIG_HW_STACK_PROTECTION=y
-    artifact-name: lalapadgen2_right_rc3_autoreboot_nolog
+    cmake-args: -DCONFIG_LALAPAD_CRASHREC=y -DCONFIG_LOG_MAX_LEVEL=1
+    artifact-name: lalapadgen2_right_rc3_recordonly
