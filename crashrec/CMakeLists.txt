@@ -7,3 +7,8 @@ if(CONFIG_LALAPAD_CRASHREC)
   set_property(GLOBAL APPEND PROPERTY extra_post_build_commands
     COMMAND ${CMAKE_NM} -n --defined-only ${KERNEL_ELF_NAME})
 endif()
+if(CONFIG_LALAPAD_CRASHREC)
+  # 解析用: 停止した関数の逆アセンブルをビルドログに出す
+  set_property(GLOBAL APPEND PROPERTY extra_post_build_commands
+    COMMAND ${CMAKE_OBJDUMP} -dl --no-show-raw-insn --start-address=0x61814 --stop-address=0x61a40 ${KERNEL_ELF_NAME})
+endif()
