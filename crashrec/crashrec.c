@@ -222,8 +222,8 @@ static int crashrec_init(void)
 		rec.boots_since += (rec.kind != KIND_NONE && rec.uptime_ms) ? 1 : 0;
 		last = rec;
 		rec.alive_ms = 0;
-	} else if (nrf_power_gpregret2_ext_get(NRF_POWER) == TESTED &&
-		   (reset_cause & RESET_SOFTWARE)) {
+	} else if (nrf_power_gpregret2_ext_get(NRF_POWER) == TESTED) {
+		/* 自己テスト済みなのに記録が無い: 繰り返し再起動しないようにする */
 		not_retained = true;
 	} else {
 		memset(&rec, 0, sizeof(rec));
