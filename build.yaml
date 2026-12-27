@@ -1,8 +1,8 @@
 ---
-# 切断（固まる）原因調査用: v2.0.0-rc3 の右手側（セントラル）にUSBログ出力だけを加える
+# 切断（固まる）原因調査用: v2.0.0-rc3 の右手側（セントラル）にUSBログ出力と固まり・クラッシュ記録を加える
 include:
   - board: xiao_ble//zmk
     shield: lalapadgen2_right_central rgbled_adapter
     snippet: studio-rpc-usb-uart;zmk-usb-logging
-    cmake-args: -DCONFIG_LOG_BUFFER_SIZE=8192 -DCONFIG_THREAD_NAME=y -DCONFIG_THREAD_ANALYZER=y -DCONFIG_THREAD_ANALYZER_AUTO=y -DCONFIG_THREAD_ANALYZER_AUTO_INTERVAL=10
-    artifact-name: lalapadgen2_right_rc3_debuglog
+    cmake-args: -DCONFIG_LOG_BUFFER_SIZE=8192 -DCONFIG_THREAD_NAME=y -DCONFIG_THREAD_ANALYZER=y -DCONFIG_THREAD_ANALYZER_AUTO=y -DCONFIG_THREAD_ANALYZER_AUTO_INTERVAL=10 -DCONFIG_LALAPAD_CRASHREC=y -DCONFIG_HW_STACK_PROTECTION=y
+    artifact-name: lalapadgen2_right_rc3_crashrec

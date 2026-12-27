@@ -1,0 +1,8 @@
+config LALAPAD_CRASHREC
+	bool "Crash / hang recorder (debug only)"
+	select WATCHDOG
+	select REBOOT
+	select HWINFO
+	select THREAD_NAME
+	select THREAD_MONITOR
+	select THREAD_STACK_INFO

@@ -1,3 +1,5 @@
 build:
+  cmake: crashrec
+  kconfig: crashrec/Kconfig
   settings:
     board_root: .
