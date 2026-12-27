@@ -6,3 +6,10 @@ config LALAPAD_CRASHREC
 	select THREAD_NAME
 	select THREAD_MONITOR
 	select THREAD_STACK_INFO
+
+config LALAPAD_CRASHREC_SELFTEST
+	bool "Crash once after power on to verify the recorder"
+	depends on LALAPAD_CRASHREC
+
+config LALAPAD_BATTERY_SOURCE_GUARD
+	bool "Drop battery events from a non-peripheral source (ZMK issue 3522)"

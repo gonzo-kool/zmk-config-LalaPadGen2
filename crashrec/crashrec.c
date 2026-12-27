@@ -201,13 +201,14 @@ static void report(struct k_work *work)
 static K_WORK_DELAYABLE_DEFINE(report_work, report);
 
 /* 初回だけわざとエラーを起こし、記録が再起動をまたいで残ることを確認する */
-static void selftest(struct k_work *work)
+static void __maybe_unused selftest(struct k_work *work)
 {
 	in_selftest = true;
 	NRF_POWER->GPREGRET2 = TESTED;
 	k_oops();
 }
 static K_WORK_DELAYABLE_DEFINE(selftest_work, selftest);
+
 
 static int crashrec_init(void)
 {
@@ -222,13 +223,15 @@ static int crashrec_init(void)
 		rec.boots_since += (rec.kind != KIND_NONE && rec.uptime_ms) ? 1 : 0;
 		last = rec;
 		rec.alive_ms = 0;
-	} else if (NRF_POWER->GPREGRET2 == TESTED) {
+	} else if (IS_ENABLED(CONFIG_LALAPAD_CRASHREC_SELFTEST) && NRF_POWER->GPREGRET2 == TESTED) {
 		/* 自己テスト済みなのに記録が無い: 繰り返し再起動しないようにする */
 		not_retained = true;
 	} else {
 		memset(&rec, 0, sizeof(rec));
 		rec.magic = MAGIC;
-		k_work_schedule(&selftest_work, K_SECONDS(30));
+		if (IS_ENABLED(CONFIG_LALAPAD_CRASHREC_SELFTEST)) {
+			k_work_schedule(&selftest_work, K_SECONDS(30));
+		}
 	}
 
 	if (device_is_ready(wdt)) {
