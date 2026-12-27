@@ -6,3 +6,9 @@ include:
     snippet: studio-rpc-usb-uart;zmk-usb-logging
     cmake-args: -DCONFIG_LALAPAD_CRASHREC=y -DCONFIG_LOG_MAX_LEVEL=1
     artifact-name: lalapadgen2_right_rc3_recordonly
+  # ふだん使う版: ログ出力なし(メモリ配置が配布版に近い)。記録は上の版に書き換えて読む
+  - board: xiao_ble//zmk
+    shield: lalapadgen2_right_central rgbled_adapter
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_LALAPAD_CRASHREC=y
+    artifact-name: lalapadgen2_right_rc3_recordonly_nolog
